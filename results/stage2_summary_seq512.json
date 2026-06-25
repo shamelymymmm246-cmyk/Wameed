@@ -1,0 +1,88 @@
+{
+  "rows": [
+    {
+      "experiment": "no_memory",
+      "seed": 0,
+      "perplexity": 8.116476268496685,
+      "late_ppl": 8.05654800276022,
+      "probe_improvement": -2.97143511877361e-07,
+      "params": 247429,
+      "seconds": 823.206639852,
+      "peak_ram_mb": 967.04296875,
+      "data_source": "WikiText-2 (ملف محلي)"
+    },
+    {
+      "experiment": "no_memory",
+      "seed": 1,
+      "perplexity": 8.128641211166254,
+      "late_ppl": 8.087516176753294,
+      "probe_improvement": -5.713418240261436e-07,
+      "params": 247429,
+      "seconds": 785.9921585320001,
+      "peak_ram_mb": 973.23046875,
+      "data_source": "WikiText-2 (ملف محلي)"
+    },
+    {
+      "experiment": "no_memory",
+      "seed": 2,
+      "perplexity": 8.157220914765524,
+      "late_ppl": 8.113476421399394,
+      "probe_improvement": -6.618393437147976e-07,
+      "params": 247429,
+      "seconds": 838.8484960549999,
+      "peak_ram_mb": 965.94921875,
+      "data_source": "WikiText-2 (ملف محلي)"
+    },
+    {
+      "experiment": "memory",
+      "seed": 0,
+      "perplexity": 8.486136449099625,
+      "late_ppl": 8.449261684520078,
+      "probe_improvement": 6.152725967503408e-05,
+      "params": 453381,
+      "seconds": 1411.4169731109996,
+      "peak_ram_mb": 1080.82421875,
+      "data_source": "WikiText-2 (ملف محلي)"
+    },
+    {
+      "experiment": "memory",
+      "seed": 1,
+      "perplexity": 8.676218568089414,
+      "late_ppl": 8.68042116500477,
+      "probe_improvement": 0.0001313747083705877,
+      "params": 453381,
+      "seconds": 1431.7820221370002,
+      "peak_ram_mb": 1087.734375,
+      "data_source": "WikiText-2 (ملف محلي)"
+    },
+    {
+      "experiment": "memory",
+      "seed": 2,
+      "perplexity": 8.354398503030463,
+      "late_ppl": 8.285034280247638,
+      "probe_improvement": 0.0006357138166254045,
+      "params": 453381,
+      "seconds": 1400.7322259819994,
+      "peak_ram_mb": 1087.78125,
+      "data_source": "WikiText-2 (ملف محلي)"
+    }
+  ],
+  "summary": {
+    "ppl_no_memory": 8.1341,
+    "ppl_no_std": 0.0171,
+    "ppl_memory": 8.5056,
+    "ppl_memory_std": 0.1321,
+    "ppl_improvement_pct": -4.567,
+    "ppl_p_value": 0.0169,
+    "late_ppl_no_memory": 8.0858,
+    "late_ppl_no_std": 0.0233,
+    "late_ppl_memory": 8.4716,
+    "late_ppl_memory_std": 0.1622,
+    "late_ppl_improvement_pct": -4.77,
+    "late_ppl_p_value": 0.0291,
+    "probe_no_memory": -0.0,
+    "probe_memory": 0.0,
+    "probe_delta": 0.0,
+    "probe_p_value": 0.2008
+  }
+}

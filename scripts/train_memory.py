@@ -67,11 +67,30 @@ def load_data(
     max_train_chars: int,
     max_valid_chars: int,
     force_fallback: bool = False,
+    data_dir: str | None = None,
 ) -> tuple[torch.Tensor, torch.Tensor, str]:
-    """يحمل WikiText-2؛ يرجع إلى نص محلي عند الفشل."""
+    """يحمل WikiText-2؛ يرجع إلى نص محلي عند الفشل.
+
+    ترتيب المصادر:
+      1) ملفات WikiText-2 محلية في data_dir (train.txt / valid.txt) إن وُجدت.
+      2) تنزيل عبر datasets من HuggingFace.
+      3) نص احتياطي مكرّر (للتحقّق من المسار البرمجي فقط — لا يصلح علمياً).
+    """
     if force_fallback:
         src = "fallback_local إجباري"
         return encode_bytes(FALLBACK_TEXT[:max_train_chars]), encode_bytes(FALLBACK_TEXT[-max_valid_chars:]), src
+
+    # (1) ملفات محلية — تُستخدم حين يكون HuggingFace محجوباً (سياسة الشبكة).
+    if data_dir:
+        train_p = os.path.join(data_dir, "train.txt")
+        valid_p = os.path.join(data_dir, "valid.txt")
+        if os.path.exists(train_p) and os.path.exists(valid_p):
+            with open(train_p, encoding="utf-8", errors="ignore") as f:
+                train_text = f.read()[:max_train_chars]
+            with open(valid_p, encoding="utf-8", errors="ignore") as f:
+                valid_text = f.read()[:max_valid_chars]
+            return encode_bytes(train_text), encode_bytes(valid_text), "WikiText-2 (ملف محلي)"
+
     try:
         from datasets import load_dataset
         ds = load_dataset("Salesforce/wikitext", "wikitext-2-raw-v1")
@@ -238,6 +257,7 @@ def run_one(
         args.max_train_chars,
         args.max_valid_chars,
         force_fallback=args.force_fallback,
+        data_dir=args.data_dir,
     )
 
     model = TinySSM(
@@ -429,6 +449,8 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--max-train-chars", type=int, default=300_000)
     p.add_argument("--max-valid-chars", type=int, default=50_000)
     p.add_argument("--force-fallback", action="store_true")
+    p.add_argument("--data-dir", default="data/wikitext-2",
+                   help="مجلد فيه train.txt/valid.txt محليّاً (يُستخدم حين يُحجب HuggingFace)")
     p.add_argument("--csv-path", default="results/experiments.csv")
     p.add_argument("--summary-path", default="results/stage2_summary.json")
     return p.parse_args()
